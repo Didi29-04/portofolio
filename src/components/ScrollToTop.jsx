@@ -1,20 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { FaArrowUp } from 'react-icons/fa';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 
 const ScrollToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
 
-  // Fungsi untuk memantau posisi scroll
-  const toggleVisibility = () => {
-    if (window.pageYOffset > 300) { // Muncul setelah scroll 300px ke bawah
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
+  useEffect(() => {
+    const onScroll = () => {
+      setIsVisible(window.scrollY > 340);
+    };
 
-  // Fungsi untuk scroll ke atas saat tombol diklik
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -22,26 +22,22 @@ const ScrollToTop = () => {
     });
   };
 
-  useEffect(() => {
-    window.addEventListener('scroll', toggleVisibility);
-    return () => {
-      window.removeEventListener('scroll', toggleVisibility);
-    };
-  }, []);
-
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.div
+        <motion.button
+          type="button"
           onClick={scrollToTop}
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0 }}
-          transition={{ duration: 0.3 }}
-          className="scroll-to-top"
+          initial={{ opacity: 0, scale: 0.7, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.7, y: 12 }}
+          transition={{ duration: 0.25 }}
+          className="scroll-top-btn"
+          aria-label="Kembali ke atas"
+          title="Kembali ke atas"
         >
           <FaArrowUp />
-        </motion.div>
+        </motion.button>
       )}
     </AnimatePresence>
   );

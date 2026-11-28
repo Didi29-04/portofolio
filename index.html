@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+
   <title>Portofolio Alfidian | Web Developer</title>
   <meta name="description" content="Portofolio Mahasiswa Sistem Informasi Telkom University. Spesialis Laravel & React Developer." />
 
@@ -12,14 +12,37 @@
   <meta property="og:url" content="https://muhammadalfidian.vercel.app/" />
   <meta property="og:title" content="Muhammad Alfidian - Junior Web Developer" />
   <meta property="og:description" content="Halo! Cek portofolio saya. Saya membangun website modern dengan Laravel & React." />
-  
   <meta property="og:image" content="https://muhammadalfidian.vercel.app/images/webporto-link.jpeg" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://muhammadalfidian.vercel.app/images/webporto-link.jpeg" />
+
+  <!-- Editorial & Creative Studio Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flash on initial load -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch {
+        // Fallback to dark theme
+      }
+    })();
+  </script>
 </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
 </html>

@@ -1,117 +1,250 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import emailjs from '@emailjs/browser'; 
-// 1. UPDATE IMPORT: Tambahkan icon sosmed disini
-import { FaPaperPlane, FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaInstagram, FaTiktok, FaFacebook } from 'react-icons/fa';
+import emailjs from '@emailjs/browser';
+import {
+  FaArrowUp,
+  FaCheck,
+  FaCopy,
+  FaFacebook,
+  FaGithub,
+  FaInstagram,
+  FaPaperPlane,
+  FaTiktok,
+} from 'react-icons/fa';
+
+const EMAIL_ADDRESS = 'alfidianxannov@gmail.com';
+
+const SOCIAL_LINKS = [
+  {
+    name: 'Instagram',
+    handle: '@alfdnaqlmr_',
+    href: 'https://www.instagram.com/alfdnaqlmr_',
+    icon: <FaInstagram />,
+  },
+  {
+    name: 'TikTok',
+    handle: '@didiioi',
+    href: 'https://tiktok.com/@didiioi',
+    icon: <FaTiktok />,
+  },
+  {
+    name: 'Facebook',
+    handle: 'Muhammad Alfidian',
+    href: 'https://www.facebook.com/muhammad.alfidian29',
+    icon: <FaFacebook />,
+  },
+  {
+    name: 'GitHub',
+    handle: 'Didi29-04',
+    href: 'https://github.com/Didi29-04',
+    icon: <FaGithub />,
+  },
+];
 
 const Contact = () => {
   const form = useRef();
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState({ type: 'idle', message: '' });
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL_ADDRESS);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL_ADDRESS}`;
+    }
+  };
 
   const sendEmail = (e) => {
     e.preventDefault();
-    setStatus('Mengirim...');
+    setStatus({ type: 'sending', message: 'Mengirim pesan...' });
 
-    // Pastikan ID ini sesuai dengan akun EmailJS kamu
-    emailjs.sendForm('service_7x1rrxy', 'template_mh6wbr5', form.current, 'GU8SqW0fttLUpMyBC')
-      .then((result) => {
-          setStatus('Pesan Terkirim! ✅');
+    emailjs
+      .sendForm('service_7x1rrxy', 'template_mh6wbr5', form.current, 'GU8SqW0fttLUpMyBC')
+      .then(
+        () => {
+          setStatus({ type: 'success', message: 'Pesan berhasil terkirim.' });
           e.target.reset();
-      }, (error) => {
-          console.error("ERROR EMAILJS:", error); 
-          setStatus('Gagal mengirim. Cek Console (F12).');
-      });
+        },
+        (error) => {
+          console.error('ERROR EMAILJS:', error);
+          setStatus({ type: 'error', message: 'Gagal mengirim pesan. Coba lagi nanti.' });
+        }
+      );
   };
 
   return (
-    <section id="contact" style={{ padding: '6rem 0' }}>
+    <section id="contact" className="editorial-section">
       <div className="container">
-        <h2 style={{ textAlign: 'center', marginBottom: '3rem', fontSize: '2.5rem' }}>Hubungi Saya</h2>
-        
-        <div style={{ display: 'flex', gap: '4rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-            
-            {/* Info Kontak Kiri */}
-            <motion.div 
-                className="glass" 
-                style={{ padding: '2rem', borderRadius: '20px', flex: '1', minWidth: '300px' }}
-                initial={{ x: -50, opacity: 0 }}
-                whileInView={{ x: 0, opacity: 1 }}
-            >
-                <h3 style={{ marginBottom: '1.5rem' }}>Info Kontak</h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                    
-                    {/* Email */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                        <FaEnvelope size={20} color="#EA4335" />
-                        <span>alfidianxannov@gmail.com</span>
-                    </div>
-                    
-                    {/* WhatsApp */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                        <FaWhatsapp size={20} color="#25D366" />
-                        <a href="https://wa.me/6285895818001" target="_blank" rel="noreferrer" style={{ color: 'white', textDecoration: 'none' }}>
-                            +62 858-9581-8001
-                        </a>
-                    </div>
-                    
-                    {/* Lokasi */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                        <FaMapMarkerAlt size={20} color="#F44336" />
-                        <span>Sidoarjo, Jawa Timur</span>
-                    </div>
+        <div className="section-header-grid">
+          <div>
+            <span className="section-kicker">03 / Kontak</span>
+            <h2 className="section-display-title">
+              Mari <span className="serif-italic">berkolaborasi</span>
+            </h2>
+          </div>
+          <p className="section-meta-note">Terbuka untuk Magang &amp; Proyek</p>
+        </div>
 
-                    {/* GARIS PEMBATAS KECIL (Opsional, biar rapi) */}
-                    <hr style={{ border: 'none', borderTop: '1px solid rgba(255,255,255,0.1)' }} />
+        <div className="contact-editorial-grid">
+          {/* Left Directory */}
+          <motion.div
+            className="contact-directory"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <p className="contact-intro">
+              Punya peluang magang, diskusi proyek web, atau sekadar ingin berkenalan? Hubungi saya
+              melalui saluran langsung di bawah ini atau kirim pesan lewat formulir di samping.
+            </p>
 
-                    {/* --- SOCIAL MEDIA BARU --- */}
-                    
-                    {/* Instagram */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                        <FaInstagram size={20} color="#E1306C" />
-                        <a href="https://www.instagram.com/alfdnaqlmr_" target="_blank" rel="noreferrer" style={{ color: 'white', textDecoration: 'none', transition: '0.3s' }} className="hover-link">
-                            @alfdnaqlmr_
-                        </a>
-                    </div>
-
-                    {/* TikTok */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                        <FaTiktok size={20} color="#ffffff" />
-                        <a href="https://tiktok.com/@didiioi" target="_blank" rel="noreferrer" style={{ color: 'white', textDecoration: 'none' }}>
-                            @didiioi
-                        </a>
-                    </div>
-
-                    {/* Facebook */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                        <FaFacebook size={20} color="#1877F2" />
-                        <a href="https://www.facebook.com/muhammad.alfidian29" target="_blank" rel="noreferrer" style={{ color: 'white', textDecoration: 'none' }}>
-                            Muhammad Alfidian
-                        </a>
-                    </div>
-
+            <div className="contact-direct-list">
+              <div className="contact-direct-row">
+                <div className="contact-row-left">
+                  <span className="contact-row-label">Email</span>
+                  <a href={`mailto:${EMAIL_ADDRESS}`} className="contact-row-value">
+                    {EMAIL_ADDRESS}
+                  </a>
                 </div>
-            </motion.div>
-
-            {/* Form Kontak Kanan (Tetap Sama) */}
-            <motion.form 
-                ref={form} 
-                onSubmit={sendEmail}
-                className="glass"
-                style={{ padding: '2rem', borderRadius: '20px', flex: '1', minWidth: '300px', display: 'flex', flexDirection: 'column', gap: '1rem' }}
-                initial={{ x: 50, opacity: 0 }}
-                whileInView={{ x: 0, opacity: 1 }}
-            >
-                <h3 style={{ marginBottom: '1rem' }}>Kirim Pesan</h3>
-                <input type="text" name="user_name" placeholder="Nama Kamu" required style={{ padding: '12px', borderRadius: '8px', border: 'none', background: 'rgba(255,255,255,0.1)', color: 'white' }} />
-                <input type="email" name="user_email" placeholder="Email Kamu" required style={{ padding: '12px', borderRadius: '8px', border: 'none', background: 'rgba(255,255,255,0.1)', color: 'white' }} />
-                <textarea name="message" rows="4" placeholder="Pesan..." required style={{ padding: '12px', borderRadius: '8px', border: 'none', background: 'rgba(255,255,255,0.1)', color: 'white' }}></textarea>
-                
-                <button type="submit" className="cta-button" style={{ marginTop: '10px', justifyContent: 'center' }}>
-                    <FaPaperPlane /> Kirim Pesan
+                <button
+                  type="button"
+                  className="copy-email-btn"
+                  onClick={handleCopyEmail}
+                  aria-label="Salin alamat email"
+                >
+                  {copied ? <FaCheck size={11} /> : <FaCopy size={11} />}
+                  <span>{copied ? 'Tersalin' : 'Salin'}</span>
                 </button>
-                {status && <p style={{ textAlign: 'center', marginTop: '10px', color: '#00f2ff' }}>{status}</p>}
-            </motion.form>
+              </div>
 
+              <a
+                href="https://wa.me/6285895818001"
+                target="_blank"
+                rel="noreferrer"
+                className="contact-direct-row"
+              >
+                <div className="contact-row-left">
+                  <span className="contact-row-label">WhatsApp</span>
+                  <span className="contact-row-value">+62 858-9581-8001</span>
+                </div>
+                <span className="contact-row-action">
+                  Chat <FaArrowUp style={{ transform: 'rotate(45deg)' }} size={10} />
+                </span>
+              </a>
+
+              <div className="contact-direct-row">
+                <div className="contact-row-left">
+                  <span className="contact-row-label">Lokasi</span>
+                  <span className="contact-row-value">Sidoarjo, Jawa Timur</span>
+                </div>
+                <span className="contact-row-action">WIB / UTC+7</span>
+              </div>
+            </div>
+
+            <div>
+              <span className="mono-label" style={{ display: 'block', marginBottom: '0.9rem' }}>
+                Media Sosial
+              </span>
+              <div className="social-editorial-grid">
+                {SOCIAL_LINKS.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="social-pill-link"
+                  >
+                    <span className="social-pill-left">
+                      {item.icon}
+                      <span className="social-pill-handle">{item.handle}</span>
+                    </span>
+                    <FaArrowUp style={{ transform: 'rotate(45deg)', flexShrink: 0 }} size={11} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Editorial Form */}
+          <motion.div
+            className="editorial-form-card"
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <div className="form-card-header">
+              <h3 className="form-card-title">Kirim Pesan</h3>
+              <span className="mono-label">DIRECT MAIL</span>
+            </div>
+
+            <form ref={form} onSubmit={sendEmail} className="editorial-form">
+              <div className="field-group">
+                <label htmlFor="contact-name" className="field-label">
+                  01 / Nama Lengkap
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="user_name"
+                  placeholder="Tulis nama kamu"
+                  required
+                  className="field-input"
+                />
+              </div>
+
+              <div className="field-group">
+                <label htmlFor="contact-email" className="field-label">
+                  02 / Alamat Email
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="user_email"
+                  placeholder="nama@email.com"
+                  required
+                  className="field-input"
+                />
+              </div>
+
+              <div className="field-group">
+                <label htmlFor="contact-message" className="field-label">
+                  03 / Pesan
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Ceritakan singkat tentang proyek, kesempatan magang, atau hal yang ingin didiskusikan..."
+                  required
+                  className="field-textarea"
+                />
+              </div>
+
+              <div className="form-submit-row">
+                <button
+                  type="submit"
+                  className="btn-primary"
+                  disabled={status.type === 'sending'}
+                >
+                  <FaPaperPlane size={13} />
+                  <span>{status.type === 'sending' ? 'Mengirim...' : 'Kirim Pesan'}</span>
+                </button>
+
+                {status.message && (
+                  <p
+                    className={`form-status-msg${status.type === 'success' ? ' is-success' : ''}`}
+                    role="status"
+                  >
+                    {status.message}
+                  </p>
+                )}
+              </div>
+            </form>
+          </motion.div>
         </div>
       </div>
     </section>

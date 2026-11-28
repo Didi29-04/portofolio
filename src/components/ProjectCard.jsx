@@ -1,63 +1,107 @@
 import { motion } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, index = 0 }) => {
+  const formattedIndex = String(index + 1).padStart(2, '0');
+  const isReversed = index % 2 === 1;
+
+  const techItems = project.tech
+    ? project.tech
+        .split(',')
+        .map((item) => item.trim().replace(/\.$/, ''))
+        .filter(Boolean)
+    : [];
+
+  const primaryHref = project.demoLink || project.repoLink;
+
   return (
-    <motion.div 
-      className="card glass project-card-hover"
-      initial={{ opacity: 0, y: 20 }}
+    <motion.article
+      className={`project-spread${isReversed ? ' is-reversed' : ''}`}
+      initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      viewport={{ once: true }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.18 }}
     >
-      {/* 1. WADAH GAMBAR (Desain Baru: Tinggi Fix & Object Cover) */}
-      <div className="project-image-container">
-        <img 
-            src={project.image} 
-            alt={project.title} 
-            className="project-img"
+      {/* Media Column */}
+      <div className="project-media-col">
+        <a
+          href={primaryHref}
+          target="_blank"
+          rel="noreferrer"
+          className="project-media-frame"
+          aria-label={`Buka pratinjau ${project.title}`}
+        >
+          <img
+            src={project.image}
+            alt={project.title}
+            className="project-media-img"
+            loading="lazy"
             onError={(e) => {
-                console.error("Gagal memuat gambar:", project.image);
-                e.target.style.display = 'none'; 
+              console.error('Gagal memuat gambar:', project.image);
+              e.target.style.display = 'none';
             }}
-        />
+          />
+          <span className="project-media-bar">CASE {formattedIndex}</span>
+        </a>
       </div>
 
-      {/* 2. KONTEN (Desain Baru tapi Data Lama) */}
-      <div className="project-content">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-            <h3 className="project-title" style={{ margin: 0 }}>{project.title}</h3>
-            {/* Menampilkan kategori jika ada */}
-            <span style={{ fontSize: '0.75rem', color: '#94a3b8', border: '1px solid rgba(255,255,255,0.2)', padding: '2px 8px', borderRadius: '10px' }}>
-                {project.category || 'Web App'}
-            </span>
+      {/* Editorial Info Column */}
+      <div className="project-info-col">
+        <div className="project-top-meta">
+          <span className="project-big-index">{formattedIndex}</span>
+          <span className="project-cat-badge">{project.category || 'Web App'}</span>
         </div>
-        
-        {/* Teknologi (Menggunakan data 'tech' kamu) */}
-        <p style={{ color: '#00f2ff', fontSize: '0.85rem', marginBottom: '15px', fontWeight: '500' }}>
-          🛠 {project.tech}
-        </p>
 
-        {/* Deskripsi (Menggabungkan Goal & Result ke dalam desain baru) */}
-        <div className="project-description">
-            <p style={{ marginBottom: '8px' }}><strong>🎯 Tujuan:</strong> {project.goal}</p>
-            <p><strong>📈 Hasil:</strong> {project.result}</p>
+        <h3 className="project-heading">{project.title}</h3>
+
+        <div className="project-case-blocks">
+          <div>
+            <span className="case-block-label">Tujuan</span>
+            <p className="case-block-text">{project.goal}</p>
+          </div>
+          <div>
+            <span className="case-block-label">Hasil</span>
+            <p className="case-block-text">{project.result}</p>
+          </div>
         </div>
-        
-        {/* Tombol Link (Menggunakan variable 'repoLink' & 'demoLink' kamu) */}
-        <div className="project-links">
-          <a href={project.repoLink} target="_blank" rel="noreferrer" className="card-link">
-            <FaGithub /> Source Code
-          </a>
-          
+
+        {techItems.length > 0 && (
+          <ul className="project-tech-list" aria-label="Teknologi yang digunakan">
+            {techItems.map((tech) => (
+              <li key={tech} className="project-tech-chip">
+                {tech}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="project-action-row">
           {project.demoLink && (
-              <a href={project.demoLink} target="_blank" rel="noreferrer" className="card-link highlight">
-                <FaExternalLinkAlt /> Live Demo
-              </a>
+            <a
+              href={project.demoLink}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary"
+            >
+              <span>Live Demo</span>
+              <FaExternalLinkAlt className="btn-arrow" size={12} />
+            </a>
+          )}
+
+          {project.repoLink && (
+            <a
+              href={project.repoLink}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-outline"
+            >
+              <FaGithub size={16} />
+              <span>Source Code</span>
+            </a>
           )}
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 };
 
