@@ -23,4 +23,15 @@ export const projects = [
     repoLink: "https://github.com/Didi29-04/portofolio/tree/v1",
     demoLink: "https://muhammadalfidian.vercel.app/"
   },
+  {
+    id: 3,
+    title: "Web Portofolio Pribadi V2",
+    category: "Editorial Studio UI",
+    image: "/images/Web%20Porto%20v2.png",
+    goal: "Merombak total antarmuka portofolio menjadi bergaya Editorial & Creative Studio dengan tipografi kontras, tata letak asimetris, dan dukungan Dual Mode (Dark & Light).",
+    tech: "React 19, Vite, Framer Motion, CSS Custom Properties (Dark/Light Mode), Web3Forms",
+    result: "Menghadirkan pengalaman visual yang lebih dewasa, responsif di berbagai layar, navigasi aktif otomatis, serta formulir kontak langsung yang terhubung ke email.",
+    repoLink: "https://github.com/Didi29-04/portofolio/tree/v2",
+    demoLink: "https://muhammadalfidian.vercel.app/"
+  },
 ];

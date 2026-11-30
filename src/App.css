@@ -565,7 +565,7 @@
   overflow: hidden;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
-  background-color: #4f0a11;
+  background-color: var(--bg-secondary);
   box-shadow: var(--shadow-soft);
 }
 
@@ -573,13 +573,13 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 22%;
-  transform: scale(1.08);
+  object-position: 50% 28%;
+  transform: scale(1);
   transition: transform 0.8s var(--ease-editorial);
 }
 
 .portrait-frame:hover .portrait-img {
-  transform: scale(1.12);
+  transform: scale(1.04);
 }
 
 /* Editorial Plate Tag positioned in bottom-right of frame */
@@ -1217,6 +1217,18 @@ a.contact-direct-row:hover .contact-row-value {
 .field-textarea:focus {
   outline: none;
   border-bottom-color: var(--accent);
+}
+
+.field-input:-webkit-autofill,
+.field-input:-webkit-autofill:hover,
+.field-input:-webkit-autofill:focus,
+.field-textarea:-webkit-autofill,
+.field-textarea:-webkit-autofill:hover,
+.field-textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-secondary) inset;
+  box-shadow: 0 0 0 1000px var(--bg-secondary) inset;
+  transition: background-color 9999s ease-in-out 0s;
 }
 
 .field-textarea {

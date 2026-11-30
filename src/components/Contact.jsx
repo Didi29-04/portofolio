@@ -1,6 +1,5 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import emailjs from '@emailjs/browser';
 import {
   FaArrowUp,
   FaCheck,
@@ -13,6 +12,7 @@ import {
 } from 'react-icons/fa';
 
 const EMAIL_ADDRESS = 'alfidianxannov@gmail.com';
+const WEB3FORMS_ACCESS_KEY = '223210b7-46a6-4c22-b5c3-b15491fa3adc';
 
 const SOCIAL_LINKS = [
   {
@@ -42,7 +42,6 @@ const SOCIAL_LINKS = [
 ];
 
 const Contact = () => {
-  const form = useRef();
   const [status, setStatus] = useState({ type: 'idle', message: '' });
   const [copied, setCopied] = useState(false);
 
@@ -56,22 +55,38 @@ const Contact = () => {
     }
   };
 
-  const sendEmail = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const formElement = e.currentTarget;
     setStatus({ type: 'sending', message: 'Mengirim pesan...' });
 
-    emailjs
-      .sendForm('service_7x1rrxy', 'template_mh6wbr5', form.current, 'GU8SqW0fttLUpMyBC')
-      .then(
-        () => {
-          setStatus({ type: 'success', message: 'Pesan berhasil terkirim.' });
-          e.target.reset();
-        },
-        (error) => {
-          console.error('ERROR EMAILJS:', error);
-          setStatus({ type: 'error', message: 'Gagal mengirim pesan. Coba lagi nanti.' });
-        }
-      );
+    try {
+      const formData = new FormData(formElement);
+      formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+      formData.append('subject', 'Pesan Baru dari Portofolio Web');
+      formData.append('from_name', 'Portofolio Alfidian');
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setStatus({ type: 'success', message: 'Pesan berhasil terkirim!' });
+        formElement.reset();
+      } else {
+        console.error('WEB3FORMS ERROR:', data);
+        setStatus({
+          type: 'error',
+          message: data.message || 'Gagal mengirim pesan. Coba lagi nanti.',
+        });
+      }
+    } catch (error) {
+      console.error('NETWORK ERROR:', error);
+      setStatus({ type: 'error', message: 'Koneksi bermasalah. Coba lagi nanti.' });
+    }
   };
 
   return (
@@ -168,7 +183,7 @@ const Contact = () => {
             </div>
           </motion.div>
 
-          {/* Right Editorial Form */}
+          {/* Right Editorial Form (Web3Forms) */}
           <motion.div
             className="editorial-form-card"
             initial={{ opacity: 0, y: 28 }}
@@ -181,7 +196,16 @@ const Contact = () => {
               <span className="mono-label">DIRECT MAIL</span>
             </div>
 
-            <form ref={form} onSubmit={sendEmail} className="editorial-form">
+            <form onSubmit={handleSubmit} className="editorial-form">
+              <input
+                type="checkbox"
+                name="botcheck"
+                style={{ display: 'none' }}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+
               <div className="field-group">
                 <label htmlFor="contact-name" className="field-label">
                   01 / Nama Lengkap
@@ -189,7 +213,7 @@ const Contact = () => {
                 <input
                   id="contact-name"
                   type="text"
-                  name="user_name"
+                  name="name"
                   placeholder="Tulis nama kamu"
                   required
                   className="field-input"
@@ -203,7 +227,7 @@ const Contact = () => {
                 <input
                   id="contact-email"
                   type="email"
-                  name="user_email"
+                  name="email"
                   placeholder="nama@email.com"
                   required
                   className="field-input"

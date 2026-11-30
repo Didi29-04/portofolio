@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
+import { FaGithub } from 'react-icons/fa';
 
 const ProjectCard = ({ project, index = 0 }) => {
   const formattedIndex = String(index + 1).padStart(2, '0');
@@ -12,8 +12,6 @@ const ProjectCard = ({ project, index = 0 }) => {
         .filter(Boolean)
     : [];
 
-  const primaryHref = project.demoLink || project.repoLink;
-
   return (
     <motion.article
       className={`project-spread${isReversed ? ' is-reversed' : ''}`}
@@ -25,11 +23,11 @@ const ProjectCard = ({ project, index = 0 }) => {
       {/* Media Column */}
       <div className="project-media-col">
         <a
-          href={primaryHref}
+          href={project.repoLink}
           target="_blank"
           rel="noreferrer"
           className="project-media-frame"
-          aria-label={`Buka pratinjau ${project.title}`}
+          aria-label={`Lihat source code ${project.title}`}
         >
           <img
             src={project.image}
@@ -75,31 +73,19 @@ const ProjectCard = ({ project, index = 0 }) => {
           </ul>
         )}
 
-        <div className="project-action-row">
-          {project.demoLink && (
-            <a
-              href={project.demoLink}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary"
-            >
-              <span>Live Demo</span>
-              <FaExternalLinkAlt className="btn-arrow" size={12} />
-            </a>
-          )}
-
-          {project.repoLink && (
+        {project.repoLink && (
+          <div className="project-action-row">
             <a
               href={project.repoLink}
               target="_blank"
               rel="noreferrer"
-              className="btn-outline"
+              className="btn-primary"
             >
               <FaGithub size={16} />
               <span>Source Code</span>
             </a>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </motion.article>
   );

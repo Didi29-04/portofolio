@@ -120,7 +120,7 @@ const Hero = () => {
             <figure className="portrait-figure">
               <div className="portrait-frame">
                 <img
-                  src="/images/foto-profil.png"
+                  src="/images/formal%20(2).png"
                   alt="Foto profil Muhammad Alfidian Aqilamir"
                   className="portrait-img"
                 />
